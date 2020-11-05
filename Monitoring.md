@@ -1,7 +1,7 @@
 To monitor some metrics of the server where UNCode is deployed, it can be installed some tools. Those tools are [Grafana](https://grafana.com/), [Prometheus](https://prometheus.io/), [Node Exporter](https://github.com/prometheus/node_exporter), [cAdvisor](https://github.com/google/cadvisor) and [Docker Metrics](https://docs.docker.com/config/daemon/prometheus/).
 ## Components
-The structure of the components that make possible the monitoring are shown below.
-![Monitor Structure](assets/monitoring/components.png)
+The structure of the components that make possible the monitoring are shown below.  
+![Monitor Structure](assets/monitoring/components.png)  
 Prometheus collects the data from Node Exporter, cAdvisor and Docker Metrics. Data stored in Prometheus is queried by Grafana to show the information through Dashboards or to send Alerts via [email](https://grafana.com/docs/grafana/latest/alerting/notifications/#email) or via [Slack webhook](https://grafana.com/docs/grafana/latest/alerting/notifications/#slack).
 Ports are configurable. 
 
