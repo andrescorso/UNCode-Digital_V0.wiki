@@ -179,3 +179,64 @@ Here is explained the step by step to install the components to monitor the serv
 3. Start and enable the grafana-server service.
 
 ## Additional Configuration
+### Graphs in the alerts
+1. Install the image renderer plugin
+    ```
+    grafana-cli --pluginsDir \"${MONITOR_PATH}/grafana/plugins\" plugins install grafana-image-renderer
+    ```
+2. Install dependencies  
+   Centos - RedHat
+   ```
+    yum install at-spi2-atk
+    yum install libXScrnSaver
+    yum install gtk3
+   ```
+### Dashboards
+Two dashboards were build to show relevant information of UNCode ([General Dashboard](assets/monitoring/uncode_dashboard.json) and [Daily Reports Dashboard](assets/monitoring/uncode_reports.json)). They can be imported in Grafana after replace some fields. 
+```
+sed 's@SERVER_IP@'${SERVER_IP}'@g;s@GRAFANA_PORT@'${GRAFANA_PORT}'@g;s@CADVISOR_PORT@'${CADVISOR_PORT}'@g;s@DMETRICS_PORT@'${DMETRICS_PORT}'@g' ./config_files/uncode_dashboard.json > ${MONITOR_PATH}/uncode_dashboard.json
+sed 's@SERVER_IP@'${SERVER_IP}'@g;s@GRAFANA_PORT@'${GRAFANA_PORT}'@g;s@CADVISOR_PORT@'${CADVISOR_PORT}'@g;s@DMETRICS_PORT@'${DMETRICS_PORT}'@g' ./config_files/uncode_reports.json > ${MONITOR_PATH}/uncode_reports.json
+```
+### Final Configuration
+In Grafana Webpage
+1. Add prometheus as data source"
+2. Add dashboards Ex. 1860 or 10566
+3. Add notification channels (To send alerts)
+
+## Script to install all shown above
+To make the installation process easy, the [monitoring.tar.gz](assets/monitoring/monitoring.tar.gz) package is provided. It contains the needed files to download and install all the software required.  
+The package contains:  
+```
+monitoring
+├── cadvisor
+│   ├── docker-compose.yml
+│   └── uncode_cadvisor_start
+├── config_files
+│   ├── daemon.json
+│   ├── grafana.ini
+│   ├── node_exporter.service
+│   ├── prometheus.service
+│   ├── prometheus.yml
+│   ├── uncode_dashboard.json
+│   └── uncode_reports.json
+└── install_monitoring.sh
+```
+The shell script contains all the instructions to install and configure the monitoring environment. Some variables can be edited. 
+```
+###### CONFIG ######
+SERVER_IP="X.X.X.X"
+MONITOR_PATH="/opt/monitor"
+
+GRAFANA_PORT="9091"
+GRAFANA_DOMAIN="myuncode.com"
+GRAFANA_URL="monitor"
+
+CADVISOR_PORT="9101"
+DMETRICS_PORT="9102"
+
+PROM_V="2.21.0"
+NODE_V="1.0.1"
+GRAF_V="7.1.5-1"
+CADVISOR_V="v0.35.0"
+```
+
