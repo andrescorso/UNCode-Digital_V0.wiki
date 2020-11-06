@@ -47,3 +47,11 @@ The enterprise version allow to send reports, but this is not possible in the Op
 2. Add an alert of this metric.  
 ![Daily Alert](assets/monitoring/grafana-daily-alert.png)  
 In this case, an alert is send at 7:00AM. The query returns values between 0 and 2400. Each 100 is an hour, for example, the value 500 is 5:00AM, and 1700 is 5:00PM. Other date times can be calculated, like 950 is 9:30AM and so on.
+## Known issues
+Some times the default graph is send when an alert is generated. The images looks like:  
+![Default Image](assets/monitoring/grafana-default-image.png)  
+The grafana log shows an error like:
+```
+Nov 05 06:52:10 viota.unal.edu.co grafana-server[27983]: t=2020-11-05T06:52:10-0500 lvl=dbug msg="Calling renderer plugin" logger=rendering renderer=plugin req="url:\"http://localhost:9091/monitor/d-solo/F3OFiqOGk/daily-report-uncode?orgId=1&panelId=6&render=1\" width:1000 height:500 deviceScaleFactor:1 filePath:\"/datos/monitor/grafana/png/JB4rcgxr56aVxeXvsIJR.png\" renderKey:\"V2HY7BVL56IFvr2UddTqJ7SHyX9Tt9rD\" domain:\"localhost\" timeout:15 "
+```
+***This issue is under review***
